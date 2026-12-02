@@ -29,8 +29,10 @@ class LoanController extends Controller
 
     public function show(Loan $loan): View
     {
+        $loan->load('debtor');
         return view('loans.show', [
             'loan' => $loan,
+            'payments' => $loan->recordedPayments(),
         ]);
     }
 }

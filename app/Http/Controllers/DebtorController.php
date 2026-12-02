@@ -20,6 +20,10 @@ class DebtorController extends Controller
 
     public function show(Debtor $debtor): View
     {
-        return view('debtors.show');
+        $debtor->load('loans.paymentSchedules');
+
+        return view('debtors.show', [
+        'debtor' => $debtor,
+    ]);
     }
 }
