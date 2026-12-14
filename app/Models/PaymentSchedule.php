@@ -17,4 +17,11 @@ class PaymentSchedule extends Model
     {
         return $this->hasMany(PaidPaymentSchedule::class);
     }
+
+    public function casts()
+    {
+        return [
+            'date' => 'date',
+        ];
+    }
 }
